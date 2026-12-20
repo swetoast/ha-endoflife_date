@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select Product",
+        "description": "Choose a product from endoflife.date (or type a custom slug).",
+        "data": {
+          "product": "Product"
+        },
+        "data_description": {
+          "product": "Product slug from endoflife.date (for example: ubuntu, python, debian)."
+        }
+      },
+      "cycle": {
+        "title": "Select Release Cycle",
+        "description": "Choose a release cycle for {product} and set your alert threshold.",
+        "data": {
+          "cycle": "Release cycle",
+          "warning_days": "Warning threshold (days before EOL)",
+          "scan_interval": "Poll interval (hours)"
+        },
+        "data_description": {
+          "cycle": "Release cycle to track (for example: 24.04 or 3.12).",
+          "warning_days": "Number of days before EOL when the alert binary sensor turns on.",
+          "scan_interval": "How often to poll the endoflife.date API (in hours)."
+        }
+      }
+    },
+    "error": {
+      "not_found": "Product or release cycle not found on endoflife.date.",
+      "cannot_connect": "Unable to connect to endoflife.date API."
+    },
+    "abort": {
+      "already_configured": "This product and cycle is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "endoflife.date Options",
+        "data": {
+          "warning_days": "Warning threshold (days before EOL)",
+          "scan_interval": "Poll interval (hours)"
+        },
+        "data_description": {
+          "warning_days": "Number of days before EOL when the alert binary sensor turns on.",
+          "scan_interval": "How often to poll the endoflife.date API (in hours)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "days_until_eol": {
+        "name": "Days until EOL"
+      }
+    },
+    "binary_sensor": {
+      "eol_alert": {
+        "name": "EOL alert"
+      }
+    },
+    "button": {
+      "refresh_now": {
+        "name": "Refresh now"
+      }
+    }
+  }
+}
