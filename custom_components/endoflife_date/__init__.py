@@ -9,16 +9,12 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from .catalog import get_catalog_store
 from .const import (
     CONF_CYCLE,
-    CONF_NOTES,
     CONF_PRODUCT,
     CONF_SCAN_INTERVAL,
-    CONF_SOURCE,
-    CONF_TARGET_DATE,
     DEFAULT_SCAN_INTERVAL_HOURS,
     DOMAIN,
     PLATFORMS,
     SERVICE_REFRESH_CATALOG,
-    SOURCE_API,
 )
 from .coordinator import EndOfLifeCoordinator
 
@@ -58,9 +54,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: EndOfLifeConfigEntry) ->
         product=entry.data[CONF_PRODUCT],
         cycle=entry.data[CONF_CYCLE],
         scan_interval_hours=scan_interval,
-        source=entry.data.get(CONF_SOURCE, SOURCE_API),
-        target_date=entry.data.get(CONF_TARGET_DATE),
-        notes=entry.data.get(CONF_NOTES),
     )
 
     await coordinator.async_config_entry_first_refresh()

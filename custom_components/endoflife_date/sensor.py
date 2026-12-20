@@ -60,7 +60,6 @@ class EndOfLifeDaysSensor(CoordinatorEntity[EndOfLifeCoordinator], SensorEntity)
         """Return lifecycle metadata attributes."""
         data = self.coordinator.data
         return {
-            "source": data.get("source"),
             "product": data.get("product"),
             "cycle": data.get("cycle"),
             "eol_date": data.get("eol_date"),
@@ -75,6 +74,5 @@ class EndOfLifeDaysSensor(CoordinatorEntity[EndOfLifeCoordinator], SensorEntity)
             "is_maintained": data.get("is_maintained"),
             "release_date": data.get("release_date"),
             "latest_version": data.get("latest_version"),
-            "notes": data.get("notes"),
             "link": data.get("link"),
         }

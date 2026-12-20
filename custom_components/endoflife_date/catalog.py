@@ -23,7 +23,6 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-# Common aliases that map user/hardware queries to endoflife.date product slugs
 PRODUCT_ALIASES: dict[str, str] = {
     "pixel 8 pro": "pixel",
     "pixel 9 pro": "pixel",
@@ -56,7 +55,7 @@ class CatalogStore:
         self._data: dict[str, Any] = {
             "products_updated_at": None,
             "products": [],
-            "cycles": {},  # product -> {"updated_at": iso, "releases": [str]}
+            "cycles": {},
         }
         self._lock = asyncio.Lock()
         self._loaded = False

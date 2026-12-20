@@ -2,10 +2,9 @@
   "config": {
     "step": {
       "user": {
-        "title": "Select Source & Product",
-        "description": "Search the local cached endoflife.date database or switch to Manual local date.",
+        "title": "Select Product",
+        "description": "Search the local cached endoflife.date database or enter a product slug/alias.",
         "data": {
-          "source": "Tracking mode",
           "product": "Product or alias"
         }
       },
@@ -17,17 +16,6 @@
           "warning_days": "Warning threshold (days before EOL)",
           "scan_interval": "Poll interval (hours)"
         }
-      },
-      "manual": {
-        "title": "Manual Local Lifecycle Date",
-        "description": "Track {product} locally without querying endoflife.date.",
-        "data": {
-          "cycle": "Label / model",
-          "target_date": "Target EOL / warranty date",
-          "notes": "Notes",
-          "warning_days": "Warning threshold (days before target date)",
-          "scan_interval": "Recheck interval (hours)"
-        }
       }
     },
     "error": {
@@ -35,7 +23,7 @@
       "cannot_connect": "Unable to connect to endoflife.date API."
     },
     "abort": {
-      "already_configured": "This entry is already configured."
+      "already_configured": "This product and cycle is already configured."
     }
   },
   "options": {
@@ -43,10 +31,8 @@
       "init": {
         "title": "endoflife.date Options",
         "data": {
-          "warning_days": "Warning threshold (days before target/EOL)",
-          "scan_interval": "Interval (hours)",
-          "target_date": "Target EOL / warranty date",
-          "notes": "Notes"
+          "warning_days": "Warning threshold (days before EOL)",
+          "scan_interval": "Poll interval (hours)"
         }
       }
     }
