@@ -2,27 +2,31 @@
   "config": {
     "step": {
       "user": {
-        "title": "Select Product",
-        "description": "Choose a product from endoflife.date (or type a custom slug).",
+        "title": "Select Source & Product",
+        "description": "Search the local cached endoflife.date database or switch to Manual local date.",
         "data": {
-          "product": "Product"
-        },
-        "data_description": {
-          "product": "Product slug from endoflife.date (for example: ubuntu, python, debian)."
+          "source": "Tracking mode",
+          "product": "Product or alias"
         }
       },
       "cycle": {
         "title": "Select Release Cycle",
-        "description": "Choose a release cycle for {product} and set your alert threshold.",
+        "description": "Choose a cached release cycle for {product} and set your alert threshold.",
         "data": {
           "cycle": "Release cycle",
           "warning_days": "Warning threshold (days before EOL)",
           "scan_interval": "Poll interval (hours)"
-        },
-        "data_description": {
-          "cycle": "Release cycle to track (for example: 24.04 or 3.12).",
-          "warning_days": "Number of days before EOL when the alert binary sensor turns on.",
-          "scan_interval": "How often to poll the endoflife.date API (in hours)."
+        }
+      },
+      "manual": {
+        "title": "Manual Local Lifecycle Date",
+        "description": "Track {product} locally without querying endoflife.date.",
+        "data": {
+          "cycle": "Label / model",
+          "target_date": "Target EOL / warranty date",
+          "notes": "Notes",
+          "warning_days": "Warning threshold (days before target date)",
+          "scan_interval": "Recheck interval (hours)"
         }
       }
     },
@@ -31,7 +35,7 @@
       "cannot_connect": "Unable to connect to endoflife.date API."
     },
     "abort": {
-      "already_configured": "This product and cycle is already configured."
+      "already_configured": "This entry is already configured."
     }
   },
   "options": {
@@ -39,12 +43,10 @@
       "init": {
         "title": "endoflife.date Options",
         "data": {
-          "warning_days": "Warning threshold (days before EOL)",
-          "scan_interval": "Poll interval (hours)"
-        },
-        "data_description": {
-          "warning_days": "Number of days before EOL when the alert binary sensor turns on.",
-          "scan_interval": "How often to poll the endoflife.date API (in hours)."
+          "warning_days": "Warning threshold (days before target/EOL)",
+          "scan_interval": "Interval (hours)",
+          "target_date": "Target EOL / warranty date",
+          "notes": "Notes"
         }
       }
     }

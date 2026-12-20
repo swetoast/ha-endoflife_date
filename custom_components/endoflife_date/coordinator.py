@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import API_BASE_URL, DOMAIN
+from .const import API_BASE_URL, DOMAIN, SOURCE_API, SOURCE_MANUAL
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ def _parse_date_and_days(raw: Any) -> tuple[str | None, int | None, bool]:
 
 
 class EndOfLifeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
-    """Coordinator to fetch release lifecycle data from endoflife.date API v1."""
+    """Coordinator to fetch release lifecycle data from API v1 or local manual dates."""
 
     def __init__(
         self,
@@ -40,9 +40,15 @@ class EndOfLifeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         product: str,
         cycle: str,
         scan_interval_hours: int,
+        source: str = SOURCE_API,
+        target_date: str | None = None,
+        notes: str | None = None,
     ) -> None:
         self.product = product.strip().lower()
         self.cycle = cycle.strip()
+        self.source = source
+        self.target_date = target_date
+        self.notes = notes or ""
         self._session = async_get_clientsession(hass)
         self.url = f"{API_BASE_URL}/{self.product}/releases/{self.cycle}"
 
@@ -54,7 +60,31 @@ class EndOfLifeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
 
     async def _async_update_data(self) -> dict[str, Any]:
-        """Fetch release data from endoflife.date."""
+        """Fetch release data from endoflife.date or compute local manual entry."""
+        if self.source == SOURCE_MANUAL:
+            eol_date_str, days_until_eol, is_eol = _parse_date_and_days(self.target_date)
+            return {
+                "source": SOURCE_MANUAL,
+                "product": self.product,
+                "cycle": self.cycle,
+                "name": f"{self.product} {self.cycle}",
+                "is_eol": is_eol,
+                "eol_date": eol_date_str,
+                "days_until_eol": days_until_eol,
+                "is_eoas": False,
+                "eoas_date": None,
+                "days_until_eoas": None,
+                "is_eoes": False,
+                "eoes_date": None,
+                "days_until_eoes": None,
+                "is_lts": False,
+                "is_maintained": not is_eol,
+                "release_date": None,
+                "latest_version": None,
+                "notes": self.notes,
+                "link": None,
+            }
+
         try:
             async with self._session.get(
                 self.url,
@@ -96,6 +126,7 @@ class EndOfLifeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         latest_name = latest.get("name") if isinstance(latest, dict) else latest
 
         return {
+            "source": SOURCE_API,
             "product": self.product,
             "cycle": self.cycle,
             "name": result.get("name", self.cycle),
@@ -112,5 +143,6 @@ class EndOfLifeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "is_maintained": bool(result.get("isMaintained", not is_eol)),
             "release_date": result.get("releaseDate"),
             "latest_version": latest_name,
+            "notes": self.notes,
             "link": result.get("link") or f"https://endoflife.date/{self.product}",
         }
