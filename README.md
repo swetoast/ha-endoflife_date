@@ -15,7 +15,6 @@ Home Assistant custom integration for [endoflife.date API v1](https://endoflife.
 ## Requirements
 
 - Home Assistant `2026.3.0` or newer.
-- Outbound HTTPS access to `https://endoflife.date/api/v1/products`.
 
 ## Installation
 
